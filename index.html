@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forex Mean Reversion Scanner | Fabio Valentini</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-left">
+    <h1>📊 Forex Mean Reversion Scanner</h1>
+    <span class="subtitle">Fabio Valentini Methode</span>
+  </div>
+  <div class="header-right">
+    <div class="api-settings">
+      <input type="text" id="apiKeyInput" placeholder="Twelve Data API Key" />
+      <button onclick="saveApiKey()">Opslaan</button>
+    </div>
+    <div class="scan-controls">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Scanning...</span>
+      <button id="scanBtn" onclick="triggerManualScan()">🔄 Scan Nu</button>
+    </div>
+    <div class="legend">
+      <span class="legend-item long">■ LONG Signaal</span>
+      <span class="legend-item short">■ SHORT Signaal</span>
+      <span class="legend-item neutral">■ Neutraal</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== SIGNAL BANNER ===== -->
+<div id="signalBanner" class="signal-banner hidden"></div>
+
+<!-- ===== MAIN GRID ===== -->
+<main class="grid" id="chartGrid">
+
+  <!-- EUR/USD -->
+  <div class="chart-card" id="card-EURUSD" data-pair="EURUSD">
+    <div class="card-header">
+      <span class="pair-name">EUR/USD</span>
+      <span class="signal-badge" id="badge-EURUSD">–</span>
+    </div>
+    <div class="indicators" id="ind-EURUSD"></div>
+    <div class="tv-widget">
+      <div class="tradingview-widget-container">
+        <div id="tv-EURUSD"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GBP/USD -->
+  <div class="chart-card" id="card-GBPUSD" data-pair="GBPUSD">
+    <div class="card-header">
+      <span class="pair-name">GBP/USD</span>
+      <span class="signal-badge" id="badge-GBPUSD">–</span>
+    </div>
+    <div class="indicators" id="ind-GBPUSD"></div>
+    <div class="tv-widget">
+      <div class="tradingview-widget-container">
+        <div id="tv-GBPUSD"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USD/JPY -->
+  <div class="chart-card" id="card-USDJPY" data-pair="USDJPY">
+    <div class="card-header">
+      <span class="pair-name">USD/JPY</span>
+      <span class="signal-badge" id="badge-USDJPY">–</span>
+    </div>
+    <div class="indicators" id="ind-USDJPY"></div>
+    <div class="tv-widget">
+      <div class="tradingview-widget-container">
+        <div id="tv-USDJPY"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USD/CHF -->
+  <div class="chart-card" id="card-USDCHF" data-pair="USDCHF">
+    <div class="card-header">
+      <span class="pair-name">USD/CHF</span>
+      <span class="signal-badge" id="badge-USDCHF">–</span>
+    </div>
+    <div class="indicators" id="ind-USDCHF"></div>
+    <div class="tv-widget">
+      <div class="tradingview-widget-container">
+        <div id="tv-USDCHF"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUD/USD -->
+  <div class="chart-card" id="card-AUDUSD" data-pair="AUDUSD">
+    <div class="card-header">
+      <span class="pair-name">AUD/USD</span>
+      <span class="signal-badge" id="badge-AUDUSD">–</span>
+    </div>
+    <div class="indicators" id="ind-AUDUSD"></div>
+    <div class="tv-widget">
+      <div class="tradingview-widget-container">
+        <div id="tv-AUDUSD"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USD/CAD -->
+  <div class="chart-card" id="card-USDCAD" data-pair="USDCAD">
+    <div class="card-header">
+      <span class="pair-name">USD/CAD</span>
+      <span class="signal-badge" id="badge-USDCAD">–</span>
+    </div>
+    <div class="indicators" id="ind-USDCAD"></div>
+    <div class="tv-widget">
+      <div class="tradingview-widget-container">
+        <div id="tv-USDCAD"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NZD/USD -->
+  <div class="chart-card" id="card-NZDUSD" data-pair="NZDUSD">
+    <div class="card-header">
+      <span class="pair-name">NZD/USD</span>
+      <span class="signal-badge" id="badge-NZDUSD">–</span>
+    </div>
+    <div class="indicators" id="ind-NZDUSD"></div>
+    <div class="tv-widget">
+      <div class="tradingview-widget-container">
+        <div id="tv-NZDUSD"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EUR/GBP -->
+  <div class="chart-card" id="card-EURGBP" data-pair="EURGBP">
+    <div class="card-header">
+      <span class="pair-name">EUR/GBP</span>
+      <span class="signal-badge" id="badge-EURGBP">–</span>
+    </div>
+    <div class="indicators" id="ind-EURGBP"></div>
+    <div class="tv-widget">
+      <div class="tradingview-widget-container">
+        <div id="tv-EURGBP"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== SIGNAL LOG ===== -->
+<section class="log-section">
+  <h2>📋 Signaal Log</h2>
+  <table id="signalLog">
+    <thead>
+      <tr>
+        <th>Tijd</th>
+        <th>Paar</th>
+        <th>Signaal</th>
+        <th>RSI</th>
+        <th>Z-Score</th>
+        <th>BB Positie</th>
+        <th>HTF Trend</th>
+        <th>Confluence Score</th>
+      </tr>
+    </thead>
+    <tbody id="logBody"></tbody>
+  </table>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
